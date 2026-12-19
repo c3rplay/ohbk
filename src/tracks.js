@@ -1,10 +1,12 @@
+const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
+
 export const EXCLUS_TRACKS = [
   {
     id: "sso",
     title: "S.S.O",
     artist: "OHBK",
     producer: "(prod. recklessboise)",
-    src: "/ohbk/audio/ohbk-sso.mp3",
+    src: asset("audio/ohbk-sso.mp3"),
     duration: 186,
     releaseDate: "Janvier",
     album: "C3RPLAY · Exclus",
@@ -14,7 +16,7 @@ export const EXCLUS_TRACKS = [
     title: "ZALÉA",
     artist: "OHBK",
     producer: "(prod. recklessboise)",
-    src: "/ohbk/audio/ohbk-zalea.mp3",
+    src: asset("audio/ohbk-zalea.mp3"),
     duration: 144,
     releaseDate: "24 décembre",
     album: "C3RPLAY · Exclus",
@@ -30,7 +32,7 @@ export const ARCHIVE_TRACKS = [
     title: "TROP FUCKED UP",
     artist: "OHBK",
     producer: "(prod. YouTube)",
-    src: "/ohbk/audio/ohbk-trop-fucked-up.wav",
+    src: asset("audio/ohbk-trop-fucked-up.wav"),
     duration: 132,
     downloadable: true,
     downloadFilename: "OHBK - TROP FUCKED UP (prod. YouTube).wav",
