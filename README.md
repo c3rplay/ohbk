@@ -12,8 +12,8 @@ Les listes vivent dans `src/tracks.js`.
 
 ### Exclus
 
-- OHBK - S.S.O (3:05)
-- OHBK - ZALÉA (2:24)
+- OHBK - S.S.O (3:05) — Janvier
+- OHBK - ZALÉA (2:24) — 24 décembre
 
 ### Archives
 
