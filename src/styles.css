@@ -11,8 +11,8 @@
   --accent-glow: rgba(198, 163, 106, 0.28);
   --danger: #d08a7a;
   --radius: 20px;
-  --font: "Outfit", "Segoe UI", sans-serif;
-  --display: "Cormorant Garamond", "Times New Roman", serif;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -31,9 +31,17 @@ body {
   color: var(--text);
   font-family: var(--font);
   font-weight: 400;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 body {
@@ -90,10 +98,13 @@ body {
 .hero-kicker {
   margin: 16px 0 0;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-family: var(--font);
+  font-size: 0.9375rem;
   font-weight: 400;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
   text-align: center;
+  opacity: 0.88;
 }
 
 .tracks {
@@ -150,20 +161,23 @@ body {
 .section-title {
   margin: 0;
   font-family: var(--display);
-  font-size: 1.62rem;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  line-height: 1;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
   color: var(--text);
+  text-transform: uppercase;
 }
 
 .section-subtitle {
   margin: 0;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-family: var(--font);
+  font-size: 0.875rem;
   font-weight: 400;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.01em;
   line-height: 1.35;
+  opacity: 0.86;
 }
 
 .archive-empty {
@@ -176,11 +190,13 @@ body {
 
 .archive-empty p {
   margin: 0;
-  font-family: var(--display);
-  font-size: 1.18rem;
+  font-family: var(--font);
+  font-size: 0.9375rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
   color: var(--muted);
+  opacity: 0.9;
 }
 
 .site-footer {
@@ -190,19 +206,22 @@ body {
 
 .track-title {
   margin: 0;
-  font-size: 1.05rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  line-height: 1.15;
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .track-artist {
   margin: 0;
   color: var(--muted);
-  font-size: 0.74rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  line-height: 1;
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: -0.006em;
+  line-height: 1.2;
+  opacity: 0.88;
 }
 
 .eq {
@@ -373,15 +392,21 @@ body {
   justify-content: space-between;
   margin-top: 2px;
   color: var(--muted);
+  font-family: var(--font);
   font-size: 0.75rem;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.006em;
+  opacity: 0.9;
 }
 
 .track-error {
   margin: 12px 0 0;
   color: var(--danger);
-  font-size: 0.82rem;
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: -0.006em;
 }
 
 .track audio {
@@ -412,7 +437,7 @@ body {
   }
 
   .section-title {
-    font-size: 1.78rem;
+    font-size: 0.8125rem;
   }
 
   .archive-empty {
