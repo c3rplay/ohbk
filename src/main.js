@@ -1,6 +1,6 @@
 const FALLBACK_DURATION = {
-  sso: 144,
-  zalea: 186,
+  sso: 186,
+  zalea: 144,
 };
 
 function formatTime(seconds) {
@@ -42,7 +42,7 @@ function createPlayer(trackEl, others) {
   const totalEl = trackEl.querySelector(".time-total");
   const errorEl = trackEl.querySelector(".track-error");
   const trackId = trackEl.dataset.track;
-  const title = trackEl.querySelector("h2").textContent.replace(/^\d+\s·\s/, "");
+  const title = trackEl.querySelector("h2").textContent.trim();
 
   let dragging = false;
   let rafId = 0;
