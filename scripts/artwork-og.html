@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>OHBK — C3RPLAY OG</title>
+    <style>
+      @font-face {
+        font-family: "Inter";
+        src: url("file:///usr/share/fonts/truetype/macos/Inter-Regular.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("file:///usr/share/fonts/truetype/macos/Inter-Medium.ttf") format("truetype");
+        font-weight: 500;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("file:///usr/share/fonts/truetype/macos/Inter-SemiBold.ttf") format("truetype");
+        font-weight: 600;
+        font-style: normal;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #09090a;
+      }
+
+      .card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        background:
+          radial-gradient(ellipse 72% 58% at 50% 42%, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.018) 38%, transparent 68%),
+          radial-gradient(ellipse 48% 42% at 50% 78%, rgba(198, 163, 106, 0.07) 0%, transparent 70%),
+          radial-gradient(ellipse 90% 80% at 50% 50%, #121214 0%, #09090a 62%, #070708 100%);
+        color: #f3efe6;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .vignette {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 78% 72% at 50% 48%, transparent 42%, rgba(0, 0, 0, 0.38) 100%);
+      }
+
+      .grain {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        opacity: 0.045;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+      }
+
+      .frame {
+        pointer-events: none;
+        position: absolute;
+        inset: 28px;
+        border: 1px solid rgba(243, 239, 230, 0.12);
+      }
+
+      .frame-inner {
+        pointer-events: none;
+        position: absolute;
+        inset: 34px;
+        border: 1px solid rgba(243, 239, 230, 0.045);
+      }
+
+      .content {
+        position: relative;
+        z-index: 1;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 56px 72px 48px;
+      }
+
+      .eyebrow {
+        margin: 0 0 28px;
+        color: rgba(243, 239, 230, 0.58);
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 0.28em;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .ohbk {
+        display: block;
+        width: 580px;
+        height: auto;
+      }
+
+      .c3rplay {
+        display: block;
+        width: 214px;
+        height: auto;
+        margin-top: 34px;
+        opacity: 0.86;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="vignette"></div>
+      <div class="grain"></div>
+      <div class="frame"></div>
+      <div class="frame-inner"></div>
+      <div class="content">
+        <p class="eyebrow">EXCLUS · ARCHIVES</p>
+        <img class="ohbk" src="../public/logos/ohbk-white.png" alt="OHBK" width="1369" height="632" />
+        <img class="c3rplay" src="../public/logos/c3rplay-white.png" alt="C3RPLAY" width="1400" height="500" />
+      </div>
+    </div>
+  </body>
+</html>

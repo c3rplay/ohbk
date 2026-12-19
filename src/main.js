@@ -1,8 +1,20 @@
 import { ARCHIVE_TRACKS, EXCLUS_TRACKS } from "./tracks.js";
 
+const ALL_TRACKS = [...EXCLUS_TRACKS, ...ARCHIVE_TRACKS];
+const TRACKS_BY_ID = Object.fromEntries(ALL_TRACKS.map((track) => [track.id, track]));
 const FALLBACK_DURATION = Object.fromEntries(
-  [...EXCLUS_TRACKS, ...ARCHIVE_TRACKS].map((track) => [track.id, track.duration]),
+  ALL_TRACKS.map((track) => [track.id, track.duration]),
 );
+const MEDIA_ARTIST = "OHBK (prod. recklessboise)";
+const MEDIA_ARTWORK = [
+  {
+    src: new URL("cover.png?v=2", document.baseURI).href,
+    sizes: "1024x1024",
+    type: "image/png",
+  },
+];
+
+let activePlayer = null;
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -150,6 +162,61 @@ function renderSection(container, tracks) {
   container.innerHTML = tracks.map(trackMarkup).join("");
 }
 
+function setMediaSessionHandler(action, handler) {
+  if (!("mediaSession" in navigator)) return;
+  try {
+    navigator.mediaSession.setActionHandler(action, handler);
+  } catch {
+    // Some browsers reject unsupported actions.
+  }
+}
+
+function setPlaybackState(state) {
+  if (!("mediaSession" in navigator)) return;
+  try {
+    navigator.mediaSession.playbackState = state;
+  } catch {
+    // Ignore browsers that expose Media Session without playbackState.
+  }
+}
+
+function updateMediaSession(track) {
+  if (!track || !("mediaSession" in navigator) || typeof MediaMetadata === "undefined") {
+    return;
+  }
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: track.title,
+      artist: MEDIA_ARTIST,
+      album: track.album,
+      artwork: MEDIA_ARTWORK,
+    });
+  } catch {
+    // Media Session metadata is best-effort across browsers.
+  }
+}
+
+function registerMediaSessionHandlers() {
+  try {
+    setMediaSessionHandler("play", () => {
+      activePlayer?.play();
+    });
+    setMediaSessionHandler("pause", () => {
+      activePlayer?.pause();
+    });
+    setMediaSessionHandler("seekbackward", (details) => {
+      const offset = details?.seekOffset || 10;
+      activePlayer?.seekBy(-offset);
+    });
+    setMediaSessionHandler("seekforward", (details) => {
+      const offset = details?.seekOffset || 10;
+      activePlayer?.seekBy(offset);
+    });
+  } catch {
+    // Media Session action handlers are optional.
+  }
+}
+
 function lockPlayerChrome(root) {
   const block = (event) => {
     event.preventDefault();
@@ -186,6 +253,7 @@ function createPlayer(trackEl, others) {
   const totalEl = trackEl.querySelector(".time-total");
   const errorEl = trackEl.querySelector(".track-error");
   const trackId = trackEl.dataset.track;
+  const track = TRACKS_BY_ID[trackId];
   const title = trackEl.querySelector(".track-title").textContent.trim();
 
   let dragging = false;
@@ -254,6 +322,12 @@ function createPlayer(trackEl, others) {
 
   const pause = () => {
     audio.pause();
+  };
+
+  const seekBy = (delta) => {
+    const next = clamp((audio.currentTime || 0) + delta, 0, duration || 0);
+    audio.currentTime = next;
+    render(next);
   };
 
   const seekToRatio = (ratio, commit) => {
@@ -330,6 +404,9 @@ function createPlayer(trackEl, others) {
   audio.addEventListener("durationchange", () => setDuration(audio.duration));
   audio.addEventListener("play", () => {
     pauseOthers();
+    activePlayer = api;
+    updateMediaSession(track);
+    setPlaybackState("playing");
     setPlayingUi(true);
     stopTick();
     rafId = requestAnimationFrame(tick);
@@ -338,11 +415,13 @@ function createPlayer(trackEl, others) {
     setPlayingUi(false);
     stopTick();
     render(audio.currentTime || 0);
+    if (activePlayer === api) setPlaybackState("paused");
   });
   audio.addEventListener("ended", () => {
     setPlayingUi(false);
     stopTick();
     render(duration);
+    if (activePlayer === api) setPlaybackState("paused");
   });
   audio.addEventListener("timeupdate", () => {
     if (!dragging && audio.paused) render(audio.currentTime || 0);
@@ -355,7 +434,7 @@ function createPlayer(trackEl, others) {
   setDuration(duration);
   render(0);
 
-  const api = { pause, play, audio };
+  const api = { pause, play, audio, seekBy, trackId };
   return api;
 }
 
@@ -363,6 +442,7 @@ function boot() {
   renderSection(document.querySelector("#exclus-tracks"), EXCLUS_TRACKS);
   renderSection(document.querySelector("#archives-tracks"), ARCHIVE_TRACKS);
   lockPlayerChrome(document);
+  registerMediaSessionHandlers();
   const tracks = [...document.querySelectorAll(".track")];
   const players = [];
   tracks.forEach((track) => {
