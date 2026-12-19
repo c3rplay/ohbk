@@ -17,7 +17,11 @@ Les listes vivent dans `src/tracks.js`.
 
 ### Archives
 
-Sons qui ne sortiront pas. Ajouter un objet dans `ARCHIVE_TRACKS` (même forme que `EXCLUS_TRACKS`) et déposer le MP3 dans `public/audio/`. Tant que la liste est vide, la section affiche « Bientôt disponible ».
+Sons qui ne sortiront pas.
+
+- OHBK - JIGSAW (prod. recklessboise) (1:57) — WAV, téléchargement direct
+
+Ajouter un objet dans `ARCHIVE_TRACKS` (même forme que `EXCLUS_TRACKS`) et déposer le fichier audio dans `public/audio/`. Tant que la liste est vide, la section affiche « Bientôt disponible ».
 
 ## Lancer en local
 
@@ -27,7 +31,7 @@ npm run build
 npm start
 ```
 
-Le serveur écoute sur `http://127.0.0.1:4173/ohbk/` et sert les MP3 avec les requêtes HTTP Range (`200` / `206`, `Content-Type: audio/mpeg`).
+Le serveur écoute sur `http://127.0.0.1:4173/ohbk/` et sert les fichiers audio avec les requêtes HTTP Range (`200` / `206`).
 
 ## Scripts
 

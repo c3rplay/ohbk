@@ -250,6 +250,50 @@ body {
   opacity: 0.88;
 }
 
+.track-producer {
+  color: rgba(154, 148, 136, 0.78);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: -0.004em;
+  opacity: 0.92;
+}
+
+.track-download {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -4px -4px 0 0;
+  border: 1px solid rgba(243, 239, 230, 0.1);
+  border-radius: 999px;
+  color: rgba(243, 239, 230, 0.58);
+  background: rgba(243, 239, 230, 0.03);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.track-download:hover,
+.track-download:focus-visible {
+  color: var(--text);
+  border-color: rgba(243, 239, 230, 0.22);
+  background: rgba(243, 239, 230, 0.06);
+  outline: none;
+}
+
+.track-download svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .eq {
   display: flex;
   align-items: flex-end;

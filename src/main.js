@@ -24,6 +24,35 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
+function artistMarkup(track) {
+  const artist = escapeHtml(track.artist);
+  const producer = track.producer ? escapeHtml(track.producer) : "";
+  if (!producer) return artist;
+  return `${artist} <span class="track-producer">${producer}</span>`;
+}
+
+function downloadMarkup(track) {
+  if (!track.downloadable) return "";
+  const title = escapeHtml(track.title);
+  const href = escapeHtml(track.src);
+  const filename = escapeHtml(
+    track.downloadFilename || `${track.artist} - ${track.title}.wav`,
+  );
+  return `
+          <a
+            class="track-download"
+            href="${href}"
+            download="${filename}"
+            aria-label="Télécharger ${title}"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4v10.2" />
+              <path d="m8.2 10.8 3.8 3.8 3.8-3.8" />
+              <path d="M5 18.5h14" />
+            </svg>
+          </a>`;
+}
+
 function trackMarkup(track) {
   const title = escapeHtml(track.title);
   const artist = escapeHtml(track.artist);
@@ -34,19 +63,20 @@ function trackMarkup(track) {
   const releaseMarkup = releaseDate
     ? `<p class="track-release">${releaseDate}</p>`
     : "";
+  const downloadButton = downloadMarkup(track);
 
   return `
     <article class="track" data-track="${escapeHtml(track.id)}" data-duration="${duration}">
       <div class="track-head">
         <div class="track-meta">
           <h3 class="track-title">${title}</h3>
-          <p class="track-artist">${artist}</p>
+          <p class="track-artist">${artistMarkup(track)}</p>
         </div>
         <div class="track-head-aside">
           <div class="eq" aria-hidden="true">
             <span></span><span></span><span></span><span></span>
           </div>
-          ${releaseMarkup}
+          ${releaseMarkup}${downloadButton}
         </div>
       </div>
 
@@ -130,6 +160,15 @@ function lockPlayerChrome(root) {
     node.addEventListener("dragstart", block);
   });
 
+  root.querySelectorAll(".track-download").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.stopPropagation();
+    });
+    link.addEventListener("pointerdown", (event) => {
+      event.stopPropagation();
+    });
+  });
+
   root.querySelectorAll("audio").forEach((audio) => {
     audio.controls = false;
     audio.setAttribute("controlsList", "nodownload noplaybackrate noremoteplayback");
@@ -157,7 +196,8 @@ function createPlayer(trackEl, others) {
   const setDuration = (value) => {
     if (Number.isFinite(value) && value > 0) {
       duration = value;
-      totalEl.textContent = formatTime(duration);
+      const displaySeconds = trackId === "jigsaw" ? Math.round(duration) : duration;
+      totalEl.textContent = formatTime(displaySeconds);
       seek.setAttribute("aria-valuemax", String(Math.round(duration)));
     }
   };

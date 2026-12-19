@@ -23,6 +23,7 @@ const MIME = {
   ".woff": "font/woff",
   ".woff2": "font/woff2",
   ".mp3": "audio/mpeg",
+  ".wav": "audio/wav",
   ".txt": "text/plain; charset=utf-8",
   ".map": "application/json; charset=utf-8",
 };
@@ -89,7 +90,7 @@ function parseRange(rangeHeader, size) {
 function serveFile(req, res, filePath, stat) {
   const ext = path.extname(filePath).toLowerCase();
   const type = MIME[ext] || "application/octet-stream";
-  const isAudio = ext === ".mp3";
+  const isAudio = ext === ".mp3" || ext === ".wav";
   const size = stat.size;
 
   const headers = {
