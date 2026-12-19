@@ -6,6 +6,7 @@ const FALLBACK_DURATION = Object.fromEntries(
   ALL_TRACKS.map((track) => [track.id, track.duration]),
 );
 const BASE_URL = import.meta.env.BASE_URL;
+const isPrive = document.body.dataset.page === "prive";
 const MEDIA_ARTWORK = [
   {
     src: new URL("cover.png?v=2", new URL(BASE_URL, window.location.origin)).href,
@@ -15,6 +16,16 @@ const MEDIA_ARTWORK = [
 ];
 
 let activePlayer = null;
+
+function trackEvent(name, data) {
+  try {
+    if (typeof window !== "undefined" && typeof window.umami?.track === "function") {
+      window.umami.track(name, data);
+    }
+  } catch {
+    // Analytics must never interrupt playback or downloads.
+  }
+}
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -234,6 +245,11 @@ function lockPlayerChrome(root) {
   root.querySelectorAll(".track-download").forEach((link) => {
     link.addEventListener("click", (event) => {
       event.stopPropagation();
+      const trackEl = link.closest(".track");
+      const track = TRACKS_BY_ID[trackEl?.dataset.track];
+      const trackTitle =
+        track?.title || trackEl?.querySelector(".track-title")?.textContent.trim();
+      if (trackTitle) trackEvent("download", { track: trackTitle });
     });
     link.addEventListener("pointerdown", (event) => {
       event.stopPropagation();
@@ -262,8 +278,11 @@ function createPlayer(trackEl, others) {
 
   let dragging = false;
   let rafId = 0;
+  let playTracked = false;
   let duration =
     Number(trackEl.dataset.duration) || FALLBACK_DURATION[trackId] || 0;
+  const trackTitle = track?.title || title;
+  const pageName = isPrive ? "prive" : "main";
 
   const setDuration = (value) => {
     if (Number.isFinite(value) && value > 0) {
@@ -413,6 +432,10 @@ function createPlayer(trackEl, others) {
     setPlayingUi(true);
     stopTick();
     rafId = requestAnimationFrame(tick);
+    if (!playTracked) {
+      playTracked = true;
+      trackEvent("play", { track: trackTitle, page: pageName });
+    }
   });
   audio.addEventListener("pause", () => {
     setPlayingUi(false);
@@ -425,6 +448,11 @@ function createPlayer(trackEl, others) {
     stopTick();
     render(duration);
     if (activePlayer === api) setPlaybackState("paused");
+    trackEvent("complete", { track: trackTitle, page: pageName });
+    playTracked = false;
+  });
+  audio.addEventListener("seeked", () => {
+    if ((audio.currentTime || 0) <= 0.05) playTracked = false;
   });
   audio.addEventListener("timeupdate", () => {
     if (!dragging && audio.paused) render(audio.currentTime || 0);
@@ -458,13 +486,12 @@ function tracksForPage(tracks, prive) {
 }
 
 function boot() {
-  const prive = document.body.dataset.page === "prive";
   applyBrandAssets();
   renderSection(
-    document.querySelector(prive ? "#prive-tracks" : "#exclus-tracks"),
-    tracksForPage(EXCLUS_TRACKS, prive),
+    document.querySelector(isPrive ? "#prive-tracks" : "#exclus-tracks"),
+    tracksForPage(EXCLUS_TRACKS, isPrive),
   );
-  if (!prive) {
+  if (!isPrive) {
     renderSection(document.querySelector("#archives-tracks"), ARCHIVE_TRACKS);
   }
   lockPlayerChrome(document);
