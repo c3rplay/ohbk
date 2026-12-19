@@ -157,17 +157,18 @@ body {
 
 .track-release {
   margin: 0;
-  padding: 3px 8px 3.5px;
-  border: 1px solid rgba(243, 239, 230, 0.12);
+  padding: 2px 7px;
+  border: 1px solid rgba(243, 239, 230, 0.08);
   border-radius: 999px;
-  color: rgba(243, 239, 230, 0.58);
-  background: rgba(243, 239, 230, 0.035);
+  color: rgba(243, 239, 230, 0.46);
+  background: rgba(243, 239, 230, 0.022);
   font-family: var(--font);
-  font-size: 0.6875rem;
+  font-size: 0.625rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  line-height: 1.2;
+  line-height: 1.15;
   white-space: nowrap;
+  opacity: 0.92;
 }
 
 .catalog {
