@@ -5,7 +5,6 @@ const TRACKS_BY_ID = Object.fromEntries(ALL_TRACKS.map((track) => [track.id, tra
 const FALLBACK_DURATION = Object.fromEntries(
   ALL_TRACKS.map((track) => [track.id, track.duration]),
 );
-const MEDIA_ARTIST = "OHBK (prod. recklessboise)";
 const MEDIA_ARTWORK = [
   {
     src: new URL("cover.png?v=2", document.baseURI).href,
@@ -180,6 +179,10 @@ function setPlaybackState(state) {
   }
 }
 
+function mediaArtist(track) {
+  return track.producer ? `${track.artist} ${track.producer}` : track.artist;
+}
+
 function updateMediaSession(track) {
   if (!track || !("mediaSession" in navigator) || typeof MediaMetadata === "undefined") {
     return;
@@ -187,7 +190,7 @@ function updateMediaSession(track) {
   try {
     navigator.mediaSession.metadata = new MediaMetadata({
       title: track.title,
-      artist: MEDIA_ARTIST,
+      artist: mediaArtist(track),
       album: track.album,
       artwork: MEDIA_ARTWORK,
     });
@@ -264,8 +267,7 @@ function createPlayer(trackEl, others) {
   const setDuration = (value) => {
     if (Number.isFinite(value) && value > 0) {
       duration = value;
-      const displaySeconds = trackId === "jigsaw" ? Math.round(duration) : duration;
-      totalEl.textContent = formatTime(displaySeconds);
+      totalEl.textContent = formatTime(duration);
       seek.setAttribute("aria-valuemax", String(Math.round(duration)));
     }
   };
