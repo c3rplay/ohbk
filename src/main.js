@@ -30,6 +30,10 @@ function trackMarkup(track) {
   const label = `${artist} - ${title}`;
   const duration = Number(track.duration) || 0;
   const durationLabel = formatTime(duration);
+  const releaseDate = track.releaseDate ? escapeHtml(track.releaseDate) : "";
+  const releaseMarkup = releaseDate
+    ? `<p class="track-release">${releaseDate}</p>`
+    : "";
 
   return `
     <article class="track" data-track="${escapeHtml(track.id)}" data-duration="${duration}">
@@ -38,8 +42,11 @@ function trackMarkup(track) {
           <h3 class="track-title">${title}</h3>
           <p class="track-artist">${artist}</p>
         </div>
-        <div class="eq" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
+        <div class="track-head-aside">
+          <div class="eq" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          ${releaseMarkup}
         </div>
       </div>
 
@@ -313,10 +320,7 @@ function createPlayer(trackEl, others) {
 }
 
 function boot() {
-  const exclusRoot = document.querySelector("#exclus-tracks");
-  if (exclusRoot && !exclusRoot.querySelector(".track")) {
-    renderSection(exclusRoot, EXCLUS_TRACKS);
-  }
+  renderSection(document.querySelector("#exclus-tracks"), EXCLUS_TRACKS);
   renderSection(document.querySelector("#archives-tracks"), ARCHIVE_TRACKS);
   lockPlayerChrome(document);
   const tracks = [...document.querySelectorAll(".track")];
