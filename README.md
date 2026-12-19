@@ -8,8 +8,8 @@ GitHub Pages sert le dossier `docs/` depuis la branche `main`.
 
 ## Titres
 
-- 01 · OHBK - S.S.O (2:24)
-- 02 · OHBK - ZALÉA (3:05)
+- OHBK - S.S.O (3:05)
+- OHBK - ZALÉA (2:24)
 
 ## Lancer en local
 

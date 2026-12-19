@@ -36,7 +36,7 @@ def main() -> None:
     draw.text((96, 112), "C3RPLAY", font=label, fill=ACCENT)
     draw.text((92, 210), "OHBK", font=title, fill=TEXT)
     draw.text((96, 360), "Écoute privée  ·  2 inédits", font=subtitle, fill=MUTED)
-    draw.text((96, 500), "01   S.S.O          02   ZALÉA", font=tracks, fill=TEXT)
+    draw.text((96, 500), "S.S.O          ZALÉA", font=tracks, fill=TEXT)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     img.save(OUT, "PNG", optimize=True)
