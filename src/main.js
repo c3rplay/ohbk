@@ -5,9 +5,10 @@ const TRACKS_BY_ID = Object.fromEntries(ALL_TRACKS.map((track) => [track.id, tra
 const FALLBACK_DURATION = Object.fromEntries(
   ALL_TRACKS.map((track) => [track.id, track.duration]),
 );
+const BASE_URL = import.meta.env.BASE_URL;
 const MEDIA_ARTWORK = [
   {
-    src: new URL("cover.png?v=2", document.baseURI).href,
+    src: new URL("cover.png?v=2", new URL(BASE_URL, window.location.origin)).href,
     sizes: "1024x1024",
     type: "image/png",
   },
@@ -440,9 +441,32 @@ function createPlayer(trackEl, others) {
   return api;
 }
 
+function applyBrandAssets() {
+  const artistMark = document.querySelector(".artist-mark img");
+  const labelLogo = document.querySelector(".label-logo");
+  if (artistMark) artistMark.src = `${BASE_URL}logos/ohbk-white.png`;
+  if (labelLogo) labelLogo.src = `${BASE_URL}logos/c3rplay-white.png`;
+}
+
+function tracksForPage(tracks, prive) {
+  if (!prive) return tracks;
+  return tracks.map((track) => ({
+    ...track,
+    releaseDate: undefined,
+    downloadable: false,
+  }));
+}
+
 function boot() {
-  renderSection(document.querySelector("#exclus-tracks"), EXCLUS_TRACKS);
-  renderSection(document.querySelector("#archives-tracks"), ARCHIVE_TRACKS);
+  const prive = document.body.dataset.page === "prive";
+  applyBrandAssets();
+  renderSection(
+    document.querySelector(prive ? "#prive-tracks" : "#exclus-tracks"),
+    tracksForPage(EXCLUS_TRACKS, prive),
+  );
+  if (!prive) {
+    renderSection(document.querySelector("#archives-tracks"), ARCHIVE_TRACKS);
+  }
   lockPlayerChrome(document);
   registerMediaSessionHandlers();
   const tracks = [...document.querySelectorAll(".track")];

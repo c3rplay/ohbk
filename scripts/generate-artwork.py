@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -20,6 +21,12 @@ JOBS = (
     {
         "html": ROOT / "scripts" / "artwork-og.html",
         "out": ROOT / "public" / "og.png",
+        "width": 1200,
+        "height": 630,
+    },
+    {
+        "html": ROOT / "scripts" / "artwork-og-prive.html",
+        "out": ROOT / "public" / "og-prive.png",
         "width": 1200,
         "height": 630,
     },
@@ -73,7 +80,14 @@ def screenshot(html: Path, dest: Path, width: int, height: int) -> None:
 def main() -> None:
     if not CHROME:
         raise SystemExit("Headless Chrome is required to render artwork.")
-    for job in JOBS:
+    selected = set(sys.argv[1:])
+    jobs = JOBS
+    if selected:
+        jobs = tuple(job for job in JOBS if job["out"].name in selected or job["html"].stem in selected)
+        if not jobs:
+            names = ", ".join(job["out"].name for job in JOBS)
+            raise SystemExit(f"Unknown artwork job. Choose from: {names}")
+    for job in jobs:
         screenshot(job["html"], job["out"], job["width"], job["height"])
         print(f"Wrote {job['out']} ({job['width']}x{job['height']})")
 

@@ -4,6 +4,8 @@ Page d’écoute mobile-first pour les inédits OHBK, destinée à être partag�
 
 Site public : [https://c3rplay.github.io/ohbk/](https://c3rplay.github.io/ohbk/)
 
+Page privée (DM) : [https://c3rplay.github.io/ohbk/prive/](https://c3rplay.github.io/ohbk/prive/) — uniquement `S.S.O` et `ZALÉA`.
+
 GitHub Pages sert le dossier `docs/` depuis la branche `main`.
 
 ## Titres
@@ -36,5 +38,5 @@ Le serveur écoute sur `http://127.0.0.1:4173/ohbk/` et sert les fichiers audio 
 ## Scripts
 
 - `npm run dev` — serveur Vite (`http://127.0.0.1:5173/ohbk/`)
-- `npm run build` — build de production dans `docs/`
+- `npm run build` — build de production dans `docs/` (`index.html` et `prive/index.html`)
 - `npm start` — serveur Node de production
