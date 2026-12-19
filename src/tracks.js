@@ -26,14 +26,14 @@ export const EXCLUS_TRACKS = [
 // downloadable archives render a direct download button.
 export const ARCHIVE_TRACKS = [
   {
-    id: "trop-fuckep-up",
-    title: "TROP FUCKEP UP",
+    id: "trop-fucked-up",
+    title: "TROP FUCKED UP",
     artist: "OHBK",
     producer: "(prod. YouTube)",
-    src: "/ohbk/audio/ohbk-trop-fuckep-up.wav",
+    src: "/ohbk/audio/ohbk-trop-fucked-up.wav",
     duration: 132,
     downloadable: true,
-    downloadFilename: "OHBK - TROP FUCKEP UP (prod. YouTube).wav",
+    downloadFilename: "OHBK - TROP FUCKED UP (prod. YouTube).wav",
     album: "C3RPLAY · Archives",
   },
 ];
