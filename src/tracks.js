@@ -7,6 +7,7 @@ export const EXCLUS_TRACKS = [
     src: "/ohbk/audio/ohbk-sso.mp3",
     duration: 186,
     releaseDate: "Janvier",
+    album: "C3RPLAY · Exclus",
   },
   {
     id: "zalea",
@@ -16,6 +17,7 @@ export const EXCLUS_TRACKS = [
     src: "/ohbk/audio/ohbk-zalea.mp3",
     duration: 144,
     releaseDate: "24 décembre",
+    album: "C3RPLAY · Exclus",
   },
 ];
 
@@ -32,5 +34,6 @@ export const ARCHIVE_TRACKS = [
     duration: 117,
     downloadable: true,
     downloadFilename: "OHBK - JIGSAW (prod. recklessboise).wav",
+    album: "C3RPLAY · Archives",
   },
 ];
