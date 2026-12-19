@@ -19,7 +19,7 @@ Les listes vivent dans `src/tracks.js`.
 
 Sons qui ne sortiront pas.
 
-- OHBK - JIGSAW (prod. recklessboise) (1:57) — WAV, téléchargement direct
+- OHBK - TROP FUCKEP UP (prod. YouTube) (2:12) — WAV, téléchargement direct
 
 Ajouter un objet dans `ARCHIVE_TRACKS` (même forme que `EXCLUS_TRACKS`) et déposer le fichier audio dans `public/audio/`. Tant que la liste est vide, la section affiche « Bientôt disponible ».
 

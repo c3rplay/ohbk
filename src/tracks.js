@@ -26,14 +26,14 @@ export const EXCLUS_TRACKS = [
 // downloadable archives render a direct download button.
 export const ARCHIVE_TRACKS = [
   {
-    id: "jigsaw",
-    title: "JIGSAW",
+    id: "trop-fuckep-up",
+    title: "TROP FUCKEP UP",
     artist: "OHBK",
-    producer: "(prod. recklessboise)",
-    src: "/ohbk/audio/ohbk-jigsaw.wav",
-    duration: 117,
+    producer: "(prod. YouTube)",
+    src: "/ohbk/audio/ohbk-trop-fuckep-up.wav",
+    duration: 132,
     downloadable: true,
-    downloadFilename: "OHBK - JIGSAW (prod. recklessboise).wav",
+    downloadFilename: "OHBK - TROP FUCKEP UP (prod. YouTube).wav",
     album: "C3RPLAY · Archives",
   },
 ];
