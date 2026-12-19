@@ -1,7 +1,8 @@
-const FALLBACK_DURATION = {
-  sso: 186,
-  zalea: 144,
-};
+import { ARCHIVE_TRACKS, EXCLUS_TRACKS } from "./tracks.js";
+
+const FALLBACK_DURATION = Object.fromEntries(
+  [...EXCLUS_TRACKS, ...ARCHIVE_TRACKS].map((track) => [track.id, track.duration]),
+);
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -13,6 +14,103 @@ function formatTime(seconds) {
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function trackMarkup(track) {
+  const title = escapeHtml(track.title);
+  const artist = escapeHtml(track.artist);
+  const label = `${artist} - ${title}`;
+  const duration = Number(track.duration) || 0;
+  const durationLabel = formatTime(duration);
+
+  return `
+    <article class="track" data-track="${escapeHtml(track.id)}" data-duration="${duration}">
+      <div class="track-head">
+        <div class="track-meta">
+          <h3 class="track-title">${title}</h3>
+          <p class="track-artist">${artist}</p>
+        </div>
+        <div class="eq" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="player">
+        <button
+          class="play"
+          type="button"
+          aria-label="Lire ${label}"
+          aria-pressed="false"
+        >
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8.2 5.6v12.8L19 12 8.2 5.6Z" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 5.5h3.4v13H7v-13Zm6.6 0H17v13h-3.4v-13Z" />
+          </svg>
+        </button>
+
+        <div class="player-main">
+          <div
+            class="seek"
+            role="slider"
+            tabindex="0"
+            aria-label="Position de lecture, ${label}"
+            aria-valuemin="0"
+            aria-valuemax="${Math.round(duration)}"
+            aria-valuenow="0"
+            aria-valuetext="0:00"
+          >
+            <div class="seek-rail">
+              <div class="seek-fill"></div>
+              <div class="seek-thumb"></div>
+            </div>
+          </div>
+          <div class="times">
+            <span class="time-current">0:00</span>
+            <span class="time-total">${durationLabel}</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="track-error" hidden>Impossible de charger ce titre.</p>
+
+      <audio
+        preload="metadata"
+        playsinline
+        webkit-playsinline
+        controlslist="nodownload noplaybackrate noremoteplayback"
+        disablepictureinpicture
+        disableremoteplayback
+        src="${escapeHtml(track.src)}"
+      ></audio>
+    </article>
+  `;
+}
+
+function emptyStateMarkup() {
+  return `
+    <div class="archive-empty">
+      <p>Bientôt disponible</p>
+    </div>
+  `;
+}
+
+function renderSection(container, tracks) {
+  if (!container) return;
+  if (!tracks.length) {
+    container.innerHTML = emptyStateMarkup();
+    return;
+  }
+  container.innerHTML = tracks.map(trackMarkup).join("");
 }
 
 function lockPlayerChrome(root) {
@@ -42,11 +140,12 @@ function createPlayer(trackEl, others) {
   const totalEl = trackEl.querySelector(".time-total");
   const errorEl = trackEl.querySelector(".track-error");
   const trackId = trackEl.dataset.track;
-  const title = trackEl.querySelector("h2").textContent.trim();
+  const title = trackEl.querySelector(".track-title").textContent.trim();
 
   let dragging = false;
   let rafId = 0;
-  let duration = FALLBACK_DURATION[trackId] || 0;
+  let duration =
+    Number(trackEl.dataset.duration) || FALLBACK_DURATION[trackId] || 0;
 
   const setDuration = (value) => {
     if (Number.isFinite(value) && value > 0) {
@@ -214,6 +313,11 @@ function createPlayer(trackEl, others) {
 }
 
 function boot() {
+  const exclusRoot = document.querySelector("#exclus-tracks");
+  if (exclusRoot && !exclusRoot.querySelector(".track")) {
+    renderSection(exclusRoot, EXCLUS_TRACKS);
+  }
+  renderSection(document.querySelector("#archives-tracks"), ARCHIVE_TRACKS);
   lockPlayerChrome(document);
   const tracks = [...document.querySelectorAll(".track")];
   const players = [];

@@ -46,8 +46,8 @@
     <link rel="preload" href="/ohbk/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/ohbk/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/ohbk/fonts/fonts.css" />
-    <script type="module" crossorigin src="/ohbk/assets/index-CrcYMA9w.js"></script>
-    <link rel="stylesheet" crossorigin href="/ohbk/assets/index-nU9dV6KF.css">
+    <script type="module" crossorigin src="/ohbk/assets/index-hfXHfiFY.js"></script>
+    <link rel="stylesheet" crossorigin href="/ohbk/assets/index-CwAJ0FKV.css">
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -65,139 +65,158 @@
         <p class="hero-kicker">Écoute privée · 2 inédits</p>
       </header>
 
-      <section class="tracks" aria-label="Titres inédits">
-        <article class="track" data-track="sso">
-          <div class="track-head">
-            <div class="track-meta">
-              <h2>S.S.O</h2>
-              <p class="track-artist">OHBK</p>
+      <section class="catalog" aria-labelledby="exclus-heading">
+        <header class="section-head">
+          <h2 class="section-title" id="exclus-heading">EXCLUS</h2>
+        </header>
+        <div class="tracks" id="exclus-tracks">
+          <article class="track" data-track="sso" data-duration="186">
+            <div class="track-head">
+              <div class="track-meta">
+                <h3 class="track-title">S.S.O</h3>
+                <p class="track-artist">OHBK</p>
+              </div>
+              <div class="eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
             </div>
-            <div class="eq" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </div>
-          </div>
 
-          <div class="player">
-            <button
-              class="play"
-              type="button"
-              aria-label="Lire OHBK - S.S.O"
-              aria-pressed="false"
-            >
-              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M8.2 5.6v12.8L19 12 8.2 5.6Z" />
-              </svg>
-              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 5.5h3.4v13H7v-13Zm6.6 0H17v13h-3.4v-13Z" />
-              </svg>
-            </button>
-
-            <div class="player-main">
-              <div
-                class="seek"
-                role="slider"
-                tabindex="0"
-                aria-label="Position de lecture, OHBK - S.S.O"
-                aria-valuemin="0"
-                aria-valuemax="186"
-                aria-valuenow="0"
-                aria-valuetext="0:00"
+            <div class="player">
+              <button
+                class="play"
+                type="button"
+                aria-label="Lire OHBK - S.S.O"
+                aria-pressed="false"
               >
-                <div class="seek-rail">
-                  <div class="seek-fill"></div>
-                  <div class="seek-thumb"></div>
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8.2 5.6v12.8L19 12 8.2 5.6Z" />
+                </svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 5.5h3.4v13H7v-13Zm6.6 0H17v13h-3.4v-13Z" />
+                </svg>
+              </button>
+
+              <div class="player-main">
+                <div
+                  class="seek"
+                  role="slider"
+                  tabindex="0"
+                  aria-label="Position de lecture, OHBK - S.S.O"
+                  aria-valuemin="0"
+                  aria-valuemax="186"
+                  aria-valuenow="0"
+                  aria-valuetext="0:00"
+                >
+                  <div class="seek-rail">
+                    <div class="seek-fill"></div>
+                    <div class="seek-thumb"></div>
+                  </div>
+                </div>
+                <div class="times">
+                  <span class="time-current">0:00</span>
+                  <span class="time-total">3:05</span>
                 </div>
               </div>
-              <div class="times">
-                <span class="time-current">0:00</span>
-                <span class="time-total">3:05</span>
+            </div>
+
+            <p class="track-error" hidden>Impossible de charger ce titre.</p>
+
+            <audio
+              preload="metadata"
+              playsinline
+              webkit-playsinline
+              controlslist="nodownload noplaybackrate noremoteplayback"
+              disablepictureinpicture
+              disableremoteplayback
+              src="/ohbk/audio/ohbk-sso.mp3"
+            ></audio>
+          </article>
+
+          <article class="track" data-track="zalea" data-duration="144">
+            <div class="track-head">
+              <div class="track-meta">
+                <h3 class="track-title">ZALÉA</h3>
+                <p class="track-artist">OHBK</p>
+              </div>
+              <div class="eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
               </div>
             </div>
-          </div>
 
-          <p class="track-error" hidden>Impossible de charger ce titre.</p>
-
-          <audio
-            preload="metadata"
-            playsinline
-            webkit-playsinline
-            controlslist="nodownload noplaybackrate noremoteplayback"
-            disablepictureinpicture
-            disableremoteplayback
-            src="/ohbk/audio/ohbk-sso.mp3"
-          ></audio>
-        </article>
-
-        <article class="track" data-track="zalea">
-          <div class="track-head">
-            <div class="track-meta">
-              <h2>ZALÉA</h2>
-              <p class="track-artist">OHBK</p>
-            </div>
-            <div class="eq" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </div>
-          </div>
-
-          <div class="player">
-            <button
-              class="play"
-              type="button"
-              aria-label="Lire OHBK - ZALÉA"
-              aria-pressed="false"
-            >
-              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M8.2 5.6v12.8L19 12 8.2 5.6Z" />
-              </svg>
-              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 5.5h3.4v13H7v-13Zm6.6 0H17v13h-3.4v-13Z" />
-              </svg>
-            </button>
-
-            <div class="player-main">
-              <div
-                class="seek"
-                role="slider"
-                tabindex="0"
-                aria-label="Position de lecture, OHBK - ZALÉA"
-                aria-valuemin="0"
-                aria-valuemax="144"
-                aria-valuenow="0"
-                aria-valuetext="0:00"
+            <div class="player">
+              <button
+                class="play"
+                type="button"
+                aria-label="Lire OHBK - ZALÉA"
+                aria-pressed="false"
               >
-                <div class="seek-rail">
-                  <div class="seek-fill"></div>
-                  <div class="seek-thumb"></div>
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8.2 5.6v12.8L19 12 8.2 5.6Z" />
+                </svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 5.5h3.4v13H7v-13Zm6.6 0H17v13h-3.4v-13Z" />
+                </svg>
+              </button>
+
+              <div class="player-main">
+                <div
+                  class="seek"
+                  role="slider"
+                  tabindex="0"
+                  aria-label="Position de lecture, OHBK - ZALÉA"
+                  aria-valuemin="0"
+                  aria-valuemax="144"
+                  aria-valuenow="0"
+                  aria-valuetext="0:00"
+                >
+                  <div class="seek-rail">
+                    <div class="seek-fill"></div>
+                    <div class="seek-thumb"></div>
+                  </div>
+                </div>
+                <div class="times">
+                  <span class="time-current">0:00</span>
+                  <span class="time-total">2:24</span>
                 </div>
               </div>
-              <div class="times">
-                <span class="time-current">0:00</span>
-                <span class="time-total">2:24</span>
-              </div>
             </div>
-          </div>
 
-          <p class="track-error" hidden>Impossible de charger ce titre.</p>
+            <p class="track-error" hidden>Impossible de charger ce titre.</p>
 
-          <audio
-            preload="metadata"
-            playsinline
-            webkit-playsinline
-            controlslist="nodownload noplaybackrate noremoteplayback"
-            disablepictureinpicture
-            disableremoteplayback
-            src="/ohbk/audio/ohbk-zalea.mp3"
-          ></audio>
-        </article>
+            <audio
+              preload="metadata"
+              playsinline
+              webkit-playsinline
+              controlslist="nodownload noplaybackrate noremoteplayback"
+              disablepictureinpicture
+              disableremoteplayback
+              src="/ohbk/audio/ohbk-zalea.mp3"
+            ></audio>
+          </article>
+        </div>
       </section>
 
-      <img
-        class="label-logo"
-        src="/ohbk/logos/c3rplay-white.png"
-        alt="C3RPLAY"
-        width="1400"
-        height="500"
-      />
+      <section class="catalog" aria-labelledby="archives-heading">
+        <header class="section-head">
+          <h2 class="section-title" id="archives-heading">ARCHIVES</h2>
+          <p class="section-subtitle">Sons qui ne sortiront pas</p>
+        </header>
+        <div class="tracks" id="archives-tracks">
+          <div class="archive-empty">
+            <p>Bientôt disponible</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <img
+          class="label-logo"
+          src="/ohbk/logos/c3rplay-white.png"
+          alt="C3RPLAY"
+          width="1400"
+          height="500"
+        />
+      </footer>
     </main>
 
   </body>

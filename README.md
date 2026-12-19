@@ -1,6 +1,6 @@
 # C3RPLAY · OHBK — Écoute privée
 
-Page d’écoute mobile-first pour deux inédits OHBK, destinée à être partagée en lien direct.
+Page d’écoute mobile-first pour les inédits OHBK, destinée à être partagée en lien direct.
 
 Site public : [https://c3rplay.github.io/ohbk/](https://c3rplay.github.io/ohbk/)
 
@@ -8,8 +8,16 @@ GitHub Pages sert le dossier `docs/` depuis la branche `main`.
 
 ## Titres
 
+Les listes vivent dans `src/tracks.js`.
+
+### Exclus
+
 - OHBK - S.S.O (3:05)
 - OHBK - ZALÉA (2:24)
+
+### Archives
+
+Sons qui ne sortiront pas. Ajouter un objet dans `ARCHIVE_TRACKS` (même forme que `EXCLUS_TRACKS`) et déposer le MP3 dans `public/audio/`. Tant que la liste est vide, la section affiche « Bientôt disponible ».
 
 ## Lancer en local
 
