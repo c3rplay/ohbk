@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "C3RPLAY · OHBK — écoute privée de deux inédits",
+  "description": "C3RPLAY · OHBK — écoute privée d’un inédit",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

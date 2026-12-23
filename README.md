@@ -4,7 +4,7 @@ Page d’écoute mobile-first pour les inédits OHBK, destinée à être partag�
 
 Site public : [https://c3rplay.github.io/ohbk/](https://c3rplay.github.io/ohbk/)
 
-Page privée (DM) : [https://c3rplay.github.io/ohbk/prive/](https://c3rplay.github.io/ohbk/prive/) — uniquement `S.S.O` et `ZALÉA`.
+Page privée (DM) : [https://c3rplay.github.io/ohbk/prive/](https://c3rplay.github.io/ohbk/prive/) — uniquement `S.S.O`.
 
 GitHub Pages sert le dossier `docs/` depuis la branche `main`.
 
@@ -15,7 +15,6 @@ Les listes vivent dans `src/tracks.js`.
 ### Exclus
 
 - OHBK - S.S.O (3:05) — Janvier
-- OHBK - ZALÉA (2:24) — 24 décembre
 
 ### Archives
 

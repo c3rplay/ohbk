@@ -11,16 +11,6 @@ export const EXCLUS_TRACKS = [
     releaseDate: "Janvier",
     album: "C3RPLAY · Exclus",
   },
-  {
-    id: "zalea",
-    title: "ZALÉA",
-    artist: "OHBK",
-    producer: "(prod. recklessboise)",
-    src: asset("audio/ohbk-zalea.mp3"),
-    duration: 144,
-    releaseDate: "24 décembre",
-    album: "C3RPLAY · Exclus",
-  },
 ];
 
 // Add archive tracks here. Each entry uses the same player as EXCLUS_TRACKS.
