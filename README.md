@@ -4,7 +4,7 @@ Page d’écoute mobile-first pour les inédits OHBK, destinée à être partag�
 
 Site public : [https://c3rplay.github.io/ohbk/](https://c3rplay.github.io/ohbk/)
 
-Page privée (DM) : [https://c3rplay.github.io/ohbk/prive/](https://c3rplay.github.io/ohbk/prive/) — uniquement `S.S.O`.
+Page privée (DM) : [https://c3rplay.github.io/ohbk/prive/](https://c3rplay.github.io/ohbk/prive/) — uniquement `S.S.O` et `HOUSE PARTY`.
 
 GitHub Pages sert le dossier `docs/` depuis la branche `main`.
 
@@ -15,6 +15,13 @@ Les listes vivent dans `src/tracks.js`.
 ### Exclus
 
 - OHBK - S.S.O (3:05) — Janvier
+
+### Privé (`/prive/`)
+
+Pas de dates de sortie, pas d’Archives.
+
+- OHBK - S.S.O (3:05)
+- OHBK - HOUSE PARTY (prod. recklessboise) (3:00)
 
 ### Archives
 

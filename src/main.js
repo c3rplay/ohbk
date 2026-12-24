@@ -1,6 +1,6 @@
-import { ARCHIVE_TRACKS, EXCLUS_TRACKS } from "./tracks.js";
+import { ARCHIVE_TRACKS, EXCLUS_TRACKS, PRIVE_TRACKS } from "./tracks.js";
 
-const ALL_TRACKS = [...EXCLUS_TRACKS, ...ARCHIVE_TRACKS];
+const ALL_TRACKS = [...EXCLUS_TRACKS, ...PRIVE_TRACKS, ...ARCHIVE_TRACKS];
 const TRACKS_BY_ID = Object.fromEntries(ALL_TRACKS.map((track) => [track.id, track]));
 const FALLBACK_DURATION = Object.fromEntries(
   ALL_TRACKS.map((track) => [track.id, track.duration]),
@@ -489,7 +489,7 @@ function boot() {
   applyBrandAssets();
   renderSection(
     document.querySelector(isPrive ? "#prive-tracks" : "#exclus-tracks"),
-    tracksForPage(EXCLUS_TRACKS, isPrive),
+    tracksForPage(isPrive ? PRIVE_TRACKS : EXCLUS_TRACKS, isPrive),
   );
   if (!isPrive) {
     renderSection(document.querySelector("#archives-tracks"), ARCHIVE_TRACKS);
