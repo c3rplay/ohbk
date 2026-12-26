@@ -31,6 +31,12 @@ JOBS = (
         "height": 630,
     },
     {
+        "html": ROOT / "scripts" / "artwork-og-house-party.html",
+        "out": ROOT / "public" / "og-house-party.png",
+        "width": 1200,
+        "height": 630,
+    },
+    {
         "html": ROOT / "scripts" / "artwork-cover.html",
         "out": ROOT / "public" / "cover.png",
         "width": 1024,

@@ -27,6 +27,9 @@ export const EXCLUS_TRACKS = [SSO_TRACK];
 // No release dates and no Archives on that page.
 export const PRIVE_TRACKS = [SSO_TRACK, HOUSE_PARTY_TRACK];
 
+// Dedicated /house-party/ listening page: HOUSE PARTY only.
+export const HOUSE_PARTY_TRACKS = [HOUSE_PARTY_TRACK];
+
 // Add archive tracks here. Each entry uses the same player as EXCLUS_TRACKS.
 // releaseDate is optional and renders as a top-right card label when present.
 // downloadable archives render a direct download button.

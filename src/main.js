@@ -1,12 +1,25 @@
-import { ARCHIVE_TRACKS, EXCLUS_TRACKS, PRIVE_TRACKS } from "./tracks.js";
+import {
+  ARCHIVE_TRACKS,
+  EXCLUS_TRACKS,
+  HOUSE_PARTY_TRACKS,
+  PRIVE_TRACKS,
+} from "./tracks.js";
 
-const ALL_TRACKS = [...EXCLUS_TRACKS, ...PRIVE_TRACKS, ...ARCHIVE_TRACKS];
+const ALL_TRACKS = [
+  ...EXCLUS_TRACKS,
+  ...PRIVE_TRACKS,
+  ...HOUSE_PARTY_TRACKS,
+  ...ARCHIVE_TRACKS,
+];
 const TRACKS_BY_ID = Object.fromEntries(ALL_TRACKS.map((track) => [track.id, track]));
 const FALLBACK_DURATION = Object.fromEntries(
   ALL_TRACKS.map((track) => [track.id, track.duration]),
 );
 const BASE_URL = import.meta.env.BASE_URL;
-const isPrive = document.body.dataset.page === "prive";
+const page = document.body.dataset.page;
+const isPrive = page === "prive";
+const isHouseParty = page === "house-party";
+const isPrivateListening = isPrive || isHouseParty;
 const MEDIA_ARTWORK = [
   {
     src: new URL("cover.png?v=2", new URL(BASE_URL, window.location.origin)).href,
@@ -282,7 +295,7 @@ function createPlayer(trackEl, others) {
   let duration =
     Number(trackEl.dataset.duration) || FALLBACK_DURATION[trackId] || 0;
   const trackTitle = track?.title || title;
-  const pageName = isPrive ? "prive" : "main";
+  const pageName = isHouseParty ? "house-party" : isPrive ? "prive" : "main";
 
   const setDuration = (value) => {
     if (Number.isFinite(value) && value > 0) {
@@ -476,8 +489,8 @@ function applyBrandAssets() {
   if (labelLogo) labelLogo.src = `${BASE_URL}logos/c3rplay-white.png`;
 }
 
-function tracksForPage(tracks, prive) {
-  if (!prive) return tracks;
+function tracksForPage(tracks, privateListening) {
+  if (!privateListening) return tracks;
   return tracks.map((track) => ({
     ...track,
     releaseDate: undefined,
@@ -485,13 +498,25 @@ function tracksForPage(tracks, prive) {
   }));
 }
 
+function pageTracks() {
+  if (isHouseParty) return HOUSE_PARTY_TRACKS;
+  if (isPrive) return PRIVE_TRACKS;
+  return EXCLUS_TRACKS;
+}
+
+function pageTracksSelector() {
+  if (isHouseParty) return "#house-party-tracks";
+  if (isPrive) return "#prive-tracks";
+  return "#exclus-tracks";
+}
+
 function boot() {
   applyBrandAssets();
   renderSection(
-    document.querySelector(isPrive ? "#prive-tracks" : "#exclus-tracks"),
-    tracksForPage(isPrive ? PRIVE_TRACKS : EXCLUS_TRACKS, isPrive),
+    document.querySelector(pageTracksSelector()),
+    tracksForPage(pageTracks(), isPrivateListening),
   );
-  if (!isPrive) {
+  if (!isPrivateListening) {
     renderSection(document.querySelector("#archives-tracks"), ARCHIVE_TRACKS);
   }
   lockPlayerChrome(document);

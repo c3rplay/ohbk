@@ -22,6 +22,7 @@ export default defineConfig({
       input: {
         index: resolve(root, "index.html"),
         prive: resolve(root, "prive/index.html"),
+        "house-party": resolve(root, "house-party/index.html"),
       },
     },
   },
